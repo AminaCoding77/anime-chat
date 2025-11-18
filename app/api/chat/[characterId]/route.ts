@@ -49,9 +49,21 @@ export async function POST(
       ],
     });
 
-    return NextResponse.json({ reply });
+    return NextResponse.json(reply);
   } catch (error) {
     console.log(error);
     return NextResponse.json({ error: "Medkue error ntr" }, { status: 500 });
   }
+}
+
+export async function GET(
+  req: Request,
+  context: { params: Promise<{ characterId: string }> }
+) {
+  const { characterId } = await context.params;
+  const character = await prisma.character.findUnique({
+    where: { id: characterId },
+  });
+
+  return NextResponse.json(character);
 }
